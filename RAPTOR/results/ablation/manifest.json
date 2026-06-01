@@ -1,0 +1,68 @@
+{
+  "name": "cnnsum_32k_ablation",
+  "description": "CNNSum32k ablation study for HBSVS value profiling.",
+  "dataset": {
+    "name": "CNNSum",
+    "split": "XL_32k",
+    "input": "data/cnnsum_XL_32k.jsonl",
+    "books": 195
+  },
+  "annotations": {
+    "version": "v1",
+    "human_scores": "annotations/32k_human_scores.jsonl",
+    "evidence_labels": "annotations/32k_evidence_labels.jsonl",
+    "score_tasks": 1755,
+    "evidence_tasks": 1755
+  },
+  "models": {
+    "embedding": "Qwen/Qwen3-Embedding-4B",
+    "embedding_backend": "huggingface",
+    "summarizer": "Qwen/Qwen3-4B-Instruct-2507",
+    "scorer": "Qwen/Qwen3-4B-Instruct-2507",
+    "scoring_backend": "SGLang structured output"
+  },
+  "methods": {
+    "direct_llm": {
+      "path": "results/ablation/cnnsum_32k_direct",
+      "qwk": 0.0827,
+      "spearman": 0.2929,
+      "mae": 1.5387
+    },
+    "flat_rag": {
+      "path": "results/ablation/cnnsum_32k_flat",
+      "ndcg@5": 0.521,
+      "precision@5": 0.681,
+      "recall@8": 0.5841,
+      "qwk": 0.2296,
+      "spearman": 0.395,
+      "mae": 1.065
+    },
+    "summary_only_rag": {
+      "path": "results/ablation/cnnsum_32k_summary_only",
+      "ndcg@5": 0.226,
+      "precision@5": 0.4372,
+      "recall@8": 0.3761,
+      "qwk": 0.2388,
+      "spearman": 0.355,
+      "mae": 0.9792
+    },
+    "ours": {
+      "path": "results/ablation/cnnsum_32k_ours",
+      "ndcg@5": 0.4772,
+      "precision@5": 0.6446,
+      "recall@8": 0.6088,
+      "qwk": 0.2546,
+      "spearman": 0.409,
+      "mae": 1.0125
+    }
+  },
+  "tables": {
+    "main_comparison": "results/ablation/tables/main_comparison.csv",
+    "length_generalization": "results/ablation/tables/length_generalization.csv"
+  },
+  "main_claim": {
+    "qwk_gain_over_direct": 0.1719,
+    "best_qwk_method": "ours",
+    "best_recall@8_method": "ours"
+  }
+}

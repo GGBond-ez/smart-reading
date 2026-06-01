@@ -1,0 +1,5 @@
+﻿length,method,nDCG@5,QWK,MAE
+32k,direct_llm,,0.0827,1.5387
+32k,flat_rag,0.521,0.2296,1.065
+32k,ours,0.4772,0.2546,1.0125
+32k,summary_only_rag,0.226,0.2388,0.9792

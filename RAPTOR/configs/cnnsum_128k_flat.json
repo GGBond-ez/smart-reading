@@ -1,0 +1,15 @@
+{
+  "run": {
+    "name": "cnnsum_128k_flat",
+    "method": "flat_rag",
+    "root": "results/cnnsum_128k_flat",
+    "resume": true
+  },
+  "data": {
+    "input": "data/cnnsum_XXXL_128k.jsonl",
+    "split": "XXXL_128k"
+  },
+  "retrieval": {
+    "selection_mode": "flat_leaf"
+  }
+}

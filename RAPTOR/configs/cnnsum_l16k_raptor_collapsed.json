@@ -1,0 +1,47 @@
+{
+  "run": {
+    "name": "cnnsum_L16k_raptor_collapsed",
+    "method": "ours",
+    "root": "results/cnnsum_L16k",
+    "stages": ["chunk", "tree", "retrieve", "score", "evaluate"],
+    "resume": true
+  },
+  "data": {
+    "input": "data/cnnsum_L_16k.jsonl",
+    "split": "L_16k"
+  },
+  "models": {
+    "embedding": "qwen3-embedding:8b",
+    "summarizer": "qwen3:8b",
+    "scorer": "qwen3.5:9b",
+    "host": "http://127.0.0.1:11435"
+  },
+  "chunk": {
+    "max_tokens": 1200,
+    "overlap_tokens": 120
+  },
+  "tree": {
+    "num_layers": 3,
+    "summary_tokens": 180,
+    "context_tokens": 3000,
+    "cluster_threshold": 0.25,
+    "reduction_dim": 10
+  },
+  "retrieval": {
+    "selection_mode": "collapsed",
+    "layers": [1, 2],
+    "candidate_k": 120,
+    "top_k": 12,
+    "mmr": 0.72,
+    "context_tokens": 5000
+  },
+  "scoring": {
+    "prompt": "evidence_cot",
+    "evidence_top_k": 6
+  },
+  "evaluation": {
+    "human_scores": null,
+    "evidence_labels": null,
+    "k": [3, 5, 8]
+  }
+}

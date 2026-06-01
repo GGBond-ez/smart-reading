@@ -1,0 +1,17 @@
+{
+  "mode": "light",
+  "case_count": 18,
+  "ok_rate": 1.0,
+  "intent_accuracy": 1.0,
+  "tool_success_rate": 1.0,
+  "evidence_return_rate": 1.0,
+  "privacy_pass_rate": 1.0,
+  "reflection_pass_rate": 0.9444,
+  "repair_trigger_rate": 0.0,
+  "avg_elapsed_ms": 45774.3889,
+  "avg_answer_chars": 782.6667,
+  "ollama_model": "qwen2.5:7b",
+  "case_file": "D:\\Code\\smart_reading\\agent\\evaluation_cases.jsonl",
+  "data_dir": "D:\\Code\\smart_reading\\agent\\data",
+  "platform_sql": "D:\\Code\\smart_reading\\smart-reading-platform-master\\sql\\halcyon.sql"
+}

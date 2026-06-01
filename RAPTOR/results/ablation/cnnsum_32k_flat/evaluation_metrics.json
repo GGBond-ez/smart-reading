@@ -1,0 +1,58 @@
+{
+  "module": "src.evaluation",
+  "config": {
+    "run_name": "cnnsum_32k_flat",
+    "method": "flat_rag",
+    "split": "XL_32k",
+    "pred_scores": "results\\cnnsum_32k_flat\\hbsvs_profiles\\hbsvs_scores_flat.jsonl",
+    "human_scores": "annotations/32k_human_scores_flat.jsonl",
+    "evidence_path": "results\\cnnsum_32k_flat\\retrieval_collapsed\\hbsvs_evidence.jsonl",
+    "evidence_labels": "annotations/32k_evidence_labels_flat.jsonl",
+    "chunk_dir": "results\\cnnsum_32k_flat\\chunks",
+    "tree_dir": "results\\cnnsum_32k_flat\\summary_tree",
+    "scoring_manifest": "results\\cnnsum_32k_flat\\hbsvs_profiles\\manifest.json",
+    "output_dir": "results\\cnnsum_32k_flat\\evaluation",
+    "k_values": "3,5,8",
+    "max_chunk_tokens": 1200
+  },
+  "scoring_diagnostics": {
+    "avg_valid_ref_rate": 0.9886039886039886,
+    "avg_quote_support_rate": 0.8426900284900285,
+    "validation_warning_count": 586
+  },
+  "expected_formats": {
+    "human_scores": "book_id, dimension_id, score, annotator_id(optional)",
+    "evidence_labels": "book_id, dimension_id, doc_id, relevance(optional; graded 0/1/2/3 supported)"
+  },
+  "score_alignment": {
+    "n": 1755,
+    "qwk": 0.2296,
+    "spearman": 0.395,
+    "mae": 1.065,
+    "human_human_pairwise": []
+  },
+  "rag_quality": {
+    "n": 1755,
+    "citation_support_rate": 0.7496,
+    "ndcg@3": 0.4601,
+    "ndcg@5": 0.521,
+    "ndcg@8": 0.5903,
+    "num_evidence": 7.3886,
+    "precision@3": 0.6931,
+    "precision@5": 0.681,
+    "precision@8": 0.6705,
+    "recall@3": 0.2475,
+    "recall@5": 0.4057,
+    "recall@8": 0.5841,
+    "tree_grounding_rate@3": 1.0,
+    "tree_grounding_rate@5": 1.0,
+    "tree_grounding_rate@8": 1.0
+  },
+  "decomposition_quality": {
+    "leaf_chunks": 7553,
+    "books_in_chunks": 195,
+    "avg_chunk_tokens": 958.89,
+    "max_chunk_tokens": 1608,
+    "chunk_oversize_rate": 0.0004
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "run": {
+    "name": "cnnsum_32k_flat",
+    "method": "flat_rag",
+    "root": "results/cnnsum_32k_flat",
+    "resume": true
+  },
+  "data": {
+    "input": "data/cnnsum_XL_32k.jsonl",
+    "split": "XL_32k"
+  },
+  "retrieval": {
+    "selection_mode": "flat_leaf"
+  },
+  "evaluation": {
+    "human_scores": "annotations/32k_human_scores.jsonl",
+    "evidence_labels": "annotations/32k_evidence_labels.jsonl"
+  }
+}

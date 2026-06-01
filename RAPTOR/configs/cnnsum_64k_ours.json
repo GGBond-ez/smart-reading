@@ -1,0 +1,15 @@
+{
+  "run": {
+    "name": "cnnsum_64k_ours",
+    "method": "ours",
+    "root": "results/cnnsum_64k_ours",
+    "resume": true
+  },
+  "data": {
+    "input": "data/cnnsum_XXL_64k.jsonl",
+    "split": "XXL_64k"
+  },
+  "retrieval": {
+    "selection_mode": "collapsed"
+  }
+}

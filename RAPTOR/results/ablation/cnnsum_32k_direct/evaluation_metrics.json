@@ -1,0 +1,49 @@
+{
+  "module": "src.evaluation",
+  "config": {
+    "run_name": "cnnsum_32k_direct",
+    "method": "direct_llm",
+    "split": "XL_32k",
+    "pred_scores": "results\\cnnsum_32k_direct\\hbsvs_profiles\\hbsvs_scores_flat.jsonl",
+    "human_scores": "annotations/32k_human_scores_flat.jsonl",
+    "evidence_path": null,
+    "evidence_labels": "annotations/32k_evidence_labels_flat.jsonl",
+    "chunk_dir": null,
+    "tree_dir": null,
+    "scoring_manifest": "results\\cnnsum_32k_direct\\hbsvs_profiles\\manifest.json",
+    "output_dir": "results\\cnnsum_32k_direct\\evaluation",
+    "k_values": "3,5,8",
+    "max_chunk_tokens": 1200
+  },
+  "scoring_diagnostics": {
+    "avg_valid_ref_rate": null,
+    "avg_quote_support_rate": null,
+    "validation_warning_count": 0
+  },
+  "expected_formats": {
+    "human_scores": "book_id, dimension_id, score, annotator_id(optional)",
+    "evidence_labels": "book_id, dimension_id, doc_id, relevance(optional; graded 0/1/2/3 supported)"
+  },
+  "score_alignment": {
+    "n": 1755,
+    "qwk": 0.0827,
+    "spearman": 0.2929,
+    "mae": 1.5387,
+    "human_human_pairwise": []
+  },
+  "rag_quality": {
+    "n": 0,
+    "precision@3": null,
+    "recall@3": null,
+    "ndcg@3": null,
+    "tree_grounding_rate@3": null,
+    "precision@5": null,
+    "recall@5": null,
+    "ndcg@5": null,
+    "tree_grounding_rate@5": null,
+    "precision@8": null,
+    "recall@8": null,
+    "ndcg@8": null,
+    "tree_grounding_rate@8": null
+  }
+}

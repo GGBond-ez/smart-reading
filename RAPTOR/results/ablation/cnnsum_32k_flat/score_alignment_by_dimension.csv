@@ -1,0 +1,10 @@
+﻿dimension_id,n,qwk,spearman,mae
+social_justice,195,0.0173,0.0838,1.0615
+cultural_identity,195,0.1376,0.2634,1.1667
+global_awareness,195,0.1598,0.231,0.6128
+empathy,195,0.0381,0.1146,1.1949
+integrity,195,0.0264,0.1152,1.3154
+cooperation,195,0.0089,0.071,1.1179
+self_growth,195,0.0721,0.2521,1.341
+moral_judgment,195,0.0805,0.1891,0.6846
+emotional_regulation,195,-0.0007,-0.0226,1.0897

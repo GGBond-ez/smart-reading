@@ -1,0 +1,19 @@
+{
+  "run": {
+    "name": "cnnsum_32k_direct",
+    "method": "direct_llm",
+    "root": "results/cnnsum_32k_direct",
+    "resume": true
+  },
+  "data": {
+    "input": "data/cnnsum_XL_32k.jsonl",
+    "split": "XL_32k"
+  },
+  "direct": {
+    "max_context_tokens": 12000
+  },
+  "evaluation": {
+    "human_scores": "annotations/32k_human_scores.jsonl",
+    "evidence_labels": "annotations/32k_evidence_labels.jsonl"
+  }
+}

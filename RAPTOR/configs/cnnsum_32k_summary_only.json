@@ -1,0 +1,19 @@
+{
+  "run": {
+    "name": "cnnsum_32k_summary_only",
+    "method": "summary_only_rag",
+    "root": "results/cnnsum_32k_summary_only",
+    "resume": true
+  },
+  "data": {
+    "input": "data/cnnsum_XL_32k.jsonl",
+    "split": "XL_32k"
+  },
+  "retrieval": {
+    "selection_mode": "summary_only"
+  },
+  "evaluation": {
+    "human_scores": "annotations/32k_human_scores.jsonl",
+    "evidence_labels": "annotations/32k_evidence_labels.jsonl"
+  }
+}
